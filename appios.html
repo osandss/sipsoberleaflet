@@ -398,7 +398,7 @@
 	  display: flex;
 	  flex-direction: column;
 	  align-items: stretch;
-	  gap: 8px;
+	  gap: 4px;
 	  margin-top: 0;
 	}
 	
@@ -407,8 +407,23 @@
 	  align-items: center;
 	  justify-content: space-between;
 	  width: 100%;
+	  min-height: 28px;
+	  padding: 2px 6px 5px;
+	  box-sizing: border-box;
 	}
-
+	
+	.panel-explore-label {
+	  font-size: 10px;
+	  font-weight: 600;
+	  letter-spacing: 0.12em;
+	  text-transform: uppercase;
+	  color: #A7BAFF;
+	}
+	
+	/* Hide explore label when viewing a selected venue */
+	#bottom-panel.selected .panel-explore-label {
+	  display: none;
+	}
 
     #panel-meta-row .active-filters {
 	  display: none;
@@ -486,9 +501,9 @@
     #results-count {
 	  flex: 0 0 auto;
 	  margin: 0;
-	  font-size: 12px;
-	  font-weight: 600;
-	  color: rgba(236,239,250,0.78);
+	  font-size: 11px;
+	  font-weight: 500;
+	  color: rgba(236,239,250,0.65);
 	  letter-spacing: 0.01em;
 	  white-space: nowrap;
 	}
@@ -1573,6 +1588,7 @@
     <div id="panel-meta-row">
 
       <div class="panel-results-row">
+	  	<div class="panel-explore-label">Explore NYC</div>
         <div id="results-count" class="results-count"></div>
 
         <button
