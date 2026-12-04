@@ -420,8 +420,14 @@
 	  color: #A7BAFF;
 	}
 	
-	/* Hide explore label when viewing a selected venue */
-	#bottom-panel.selected .panel-explore-label {
+	/* Hide explore label in both selected venue states */
+	#bottom-panel.selected .panel-explore-label,
+	#bottom-panel.expanded:has(.card.is-selected) .panel-explore-label {
+	  display: none;
+	}
+	
+	/* Remove empty header space in expanded venue details */
+	#bottom-panel.expanded:has(.card.is-selected) .panel-results-row {
 	  display: none;
 	}
 
@@ -789,8 +795,10 @@
 	}
 	    
     .card.is-selected .card-name {
-      color: rgba(255,255,255,0.96);
-    }
+	  color: rgba(255,255,255,0.96);
+	  font-size: 17px;
+	  font-weight: 650;
+	}
     
     .card-main-row {
 	  display: flex;
@@ -1334,7 +1342,7 @@
 		
 /* Expanded venue typography */
 #bottom-panel.expanded .card.is-selected .card-name {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 650;
   line-height: 1.25;
   white-space: normal;
