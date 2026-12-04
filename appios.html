@@ -5101,10 +5101,18 @@ function refreshSelectionUI() {
   });
 
   /*
-   * Hide the result count while one venue is selected.
+   * Hide or restore the result count based on selection.
    */
-  if (rc && _selectedVenueId && !_panelUserExpanded) {
-    rc.textContent = "";
+  if (rc) {
+    if (_selectedVenueId && !_panelUserExpanded) {
+	  rc.textContent = "";
+    } else {
+	  const count = results.querySelectorAll(".card").length;
+
+	  rc.textContent = count === 0
+	    ? "No places found"
+	    : `${count} place${count === 1 ? "" : "s"}`;
+    }
   }
 
   /*
