@@ -4548,20 +4548,37 @@ function makePinIconSVG(hex="#2D334D", size=[20,28], opts={}){
 }
 
 function makeIcon(size=[20,28], color="#2D334D", isActive=false){
-  return L.icon({
-    iconUrl: "data:image/svg+xml;utf8," + encodeURIComponent(
-      makePinIconSVG(color, size, {
-        ring: isActive
-      })
-    ),
-    iconSize: size,
+  const hitWidth = 44;
+  const hitHeight = 44;
 
-    // Anchor the pointed tip to the venue coordinates
+  const offsetX = (hitWidth - size[0]) / 2;
+  const offsetY = (hitHeight - size[1]) / 2;
+
+  return L.divIcon({
+    className: "ss-map-pin",
+    html: `
+      <img
+        src="data:image/svg+xml;utf8,${encodeURIComponent(
+          makePinIconSVG(color, size, {
+            ring: isActive
+          })
+        )}"
+        style="
+          position: absolute;
+          left: ${offsetX}px;
+          top: ${offsetY}px;
+          width: ${size[0]}px;
+          height: ${size[1]}px;
+          pointer-events: none;
+        "
+        alt=""
+      />
+    `,
+    iconSize: [hitWidth, hitHeight],
     iconAnchor: [
-      Math.floor(size[0] / 2),
-      size[1]
+      hitWidth / 2,
+      offsetY + size[1]
     ],
-
     popupAnchor: [0, -size[1]]
   });
 }
@@ -4569,8 +4586,8 @@ function makeIcon(size=[20,28], color="#2D334D", isActive=false){
 function _buildIcons(){
   const isMobile = mobileQuery.matches;
 
-  const size = isMobile ? [12,17] : [15,21];
-  const activeSize = isMobile ? [19,27] : [23,32];
+  const size = isMobile ? [14,20] : [17,24];
+  const activeSize = isMobile ? [21,30] : [25,35];
 
   defaultIcon = makeIcon(size, "#595B75", false);
   activeIcon = makeIcon(activeSize, "#2D334D", true);
@@ -4816,7 +4833,7 @@ function showSelectedPinLabel(loc){
       className: "ss-pin-label-wrap",
       html: labelHtml,
       iconSize: null,
-      iconAnchor: [0, 32]
+      iconAnchor: [0, 36]
     })
   }).addTo(map);
 }
@@ -4926,7 +4943,7 @@ function createVenueNameLabel(loc){
         /*
          * Places the text just above the normal pin.
          */
-        iconAnchor: [0, 22]
+        iconAnchor: [0, 25]
       })
     }
   ).addTo(map);
